@@ -12,6 +12,24 @@ const PRODID = "//github:duyjpr//abs-calendar-scraper-nodejs//EN";
 const CALENDAR_NAME = "ABS releases";
 
 export async function GET(request) {
+  // ABS took down their website from 2026-12-24 to 2027-01-04
+  const today = new Date().toISOString();
+  if("2026-12-24" < today && today < "2027-01-04") {
+    return new Response(
+      "ABS website is down until 4 January 2027",
+      {
+        "headers": {
+          // Date: <day-name>, <day> <month> <year> <hour>:<minute>:<second> GMT
+          "Retry-After": "Sun, 03 Jan 2027 22:00:00 GMT",
+        },
+        // 429 Too Many Requests
+        // To avoid log spam of 5xx errors during this period
+        "status": 429,
+        "statusText": "ABS website is down until 4 January 2027",
+      }
+    )
+  }
+
   // Copy out of URLSearchParams into a plain object that works with
   // destructuring assignment. JS doesn't have a standard way of handling
   // repeated searchParams so we have to do things manually.

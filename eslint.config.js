@@ -34,6 +34,8 @@ export default [
       "prefer-regex-literals": "off",
       "prefer-template": "off",
       "sort-keys": "off",
+      // Allow for range comparisons
+      "yoda": ["error", "never", {"exceptRange": true}],
     },
   }
 ];
